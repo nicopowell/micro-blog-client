@@ -1,13 +1,14 @@
 import { Container } from "react-bootstrap";
 import NavbarComponent from "./components/NavbarComponent";
+import RoutesViews from "./routes/RoutesViews.jsx";
 
 const App = () => {
 	return (
 		<>
-			<NavbarComponent />
-			<Container>
-				<h1>Micro-Blog Client</h1>
-			</Container>
+            <NavbarComponent/>
+            <Container>
+                <RoutesViews/>
+            </Container>
 		</>
 	);
 };
