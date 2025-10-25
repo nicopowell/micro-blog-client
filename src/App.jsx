@@ -6,7 +6,7 @@ const App = () => {
 	return (
 		<>
             <NavbarComponent/>
-            <Container>
+            <Container className="pt-4">
                 <RoutesViews/>
             </Container>
 		</>

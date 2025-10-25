@@ -1,21 +1,40 @@
 import { useState, useEffect } from "react";
 import clienteAxios from "../helpers/clienteAxios";
+import { Alert, Spinner } from "react-bootstrap";
 
 const HomePage = () => {
 	const [posts, setPosts] = useState([]);
+	const [loading, setLoading] = useState(true);
+	const [error, setError] = useState(null);
 
 	const obtenerPosts = async () => {
 		try {
 			const result = await clienteAxios.get("/posts");
 			setPosts(result.data.posts);
 		} catch (error) {
-			console.error("Error al obtener posts: ", error);
+			setError(error.message);
+		} finally {
+			setLoading(false);
 		}
 	};
 
 	useEffect(() => {
 		obtenerPosts();
 	}, []);
+
+	if (loading) {
+		return (
+			<div className="text-center">
+				<Spinner animation="border" role="status">
+					<span className="visually-hidden">Cargando...</span>
+				</Spinner>
+			</div>
+		);
+	}
+
+	if (error) {
+		return <Alert variant="danger">Error al cargar los posts: {error}</Alert>;
+	}
 
 	return (
 		<>
