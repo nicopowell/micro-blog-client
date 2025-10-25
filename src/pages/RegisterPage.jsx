@@ -2,7 +2,11 @@ import FormComponent from "../components/FormComponent.jsx";
 
 const RegisterPage = () => {
 	return (
-        <FormComponent/>
+        <>
+            <h1>Registro</h1>
+            <hr />
+            <FormComponent idPage="register" />
+        </>
     );
 };
 

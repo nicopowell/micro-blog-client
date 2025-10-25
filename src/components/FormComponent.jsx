@@ -1,9 +1,9 @@
 import { useState } from "react";
-import { Button, Form } from "react-bootstrap";
+import { Alert, Button, Form } from "react-bootstrap";
 import clienteAxios from "../helpers/clienteAxios";
 import { useNavigate } from "react-router-dom";
 
-const FormComponent = () => {
+const FormComponent = ({ idPage }) => {
 	const navigate = useNavigate();
 	const [formData, setFormData] = useState({});
 	const [errors, setErrors] = useState({});
@@ -25,12 +25,14 @@ const FormComponent = () => {
 		const { nombre, email, password } = formData;
 		const newErrors = {};
 
-		if (!nombre) {
-			newErrors.nombre = "El nombre es obligatorio"; 
-		} else if (nombre.length < 3) {
-			newErrors.nombre = "El nombre debe tener al menos 3 caracteres"; 
-		} else if (nombre.length > 50) {
-			newErrors.nombre = "El nombre no puede exceder los 50 caracteres"; 
+		if (idPage !== "login") {
+			if (!nombre) {
+				newErrors.nombre = "El nombre es obligatorio";
+			} else if (nombre.length < 3) {
+				newErrors.nombre = "El nombre debe tener al menos 3 caracteres";
+			} else if (nombre.length > 50) {
+				newErrors.nombre = "El nombre no puede exceder los 50 caracteres";
+			}
 		}
 
 		const emailRegex =
@@ -50,16 +52,25 @@ const FormComponent = () => {
 			newErrors.password = "La contraseña no puede exceder los 100 caracteres";
 		}
 
-
 		if (Object.keys(newErrors).length > 0) {
 			setErrors(newErrors);
 			return;
 		}
 
 		try {
-			await clienteAxios.post("/usuarios/register", formData);
-			alert("¡Registro exitoso!");
-			navigate("/login");
+			if (idPage === "login") {
+				const result = await clienteAxios.post("/usuarios/login", { email, password });
+				const token = result.data.token;
+
+				sessionStorage.setItem("token", token);
+
+				alert("¡Login exitoso!");
+				navigate("/");
+			} else {
+				await clienteAxios.post("/usuarios/register", formData);
+				alert("¡Registro exitoso!");
+				navigate("/login");
+			}
 		} catch (apiError) {
 			const apiMsg = apiError.response?.data?.msg || "Error al registrar usuario";
 			if (apiMsg.includes("email ya se encuentra registrado")) {
@@ -80,17 +91,20 @@ const FormComponent = () => {
 
 	return (
 		<Form onSubmit={handlerSubmit} className="d-flex flex-column gap-3">
-			<Form.Group>
-				<Form.Label>Nombre de usuario</Form.Label>
-				<Form.Control
-					type="text"
-					placeholder="Ingrese su nombre de usuario"
-					name="nombre"
-					onChange={handlerData}
-					isInvalid={!!errors.nombre}
-				/>
-				<Form.Control.Feedback type="invalid">{errors.nombre}</Form.Control.Feedback>
-			</Form.Group>
+			{idPage !== "login" && (
+				<Form.Group>
+					<Form.Label>Nombre de usuario</Form.Label>
+					<Form.Control
+						type="text"
+						placeholder="Ingrese su nombre de usuario"
+						name="nombre"
+						onChange={handlerData}
+						isInvalid={!!errors.nombre}
+					/>
+					<Form.Control.Feedback type="invalid">{errors.nombre}</Form.Control.Feedback>
+				</Form.Group>
+			)}
+
 			<Form.Group>
 				<Form.Label>Email</Form.Label>
 				<Form.Control
@@ -114,8 +128,13 @@ const FormComponent = () => {
 				{!errors.password && <Form.Text muted>Debe tener al menos 8 caracteres.</Form.Text>}
 				<Form.Control.Feedback type="invalid">{errors.password}</Form.Control.Feedback>
 			</Form.Group>
+            {errors.form && (
+                <Alert variant="danger" className="mt-2"> 
+                    {errors.form}
+                </Alert>
+            )}
 			<Button variant="primary" type="submit" className="py-2 mt-3">
-				Registrarse
+				{idPage == "login" ? "Iniciar sesion" : "Registrarse"}
 			</Button>
 		</Form>
 	);
