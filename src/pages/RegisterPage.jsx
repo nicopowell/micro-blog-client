@@ -1,5 +1,9 @@
+import FormComponent from "../components/FormComponent.jsx";
+
 const RegisterPage = () => {
-	return <h1>Register Page</h1>;
+	return (
+        <FormComponent/>
+    );
 };
 
 export default RegisterPage;
