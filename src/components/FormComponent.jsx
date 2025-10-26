@@ -2,11 +2,14 @@ import { useState } from "react";
 import { Alert, Button, Form } from "react-bootstrap";
 import clienteAxios from "../helpers/clienteAxios";
 import { useNavigate } from "react-router-dom";
+import useAuthStore from "../store/authStore";
 
 const FormComponent = ({ idPage }) => {
 	const navigate = useNavigate();
 	const [formData, setFormData] = useState({});
 	const [errors, setErrors] = useState({});
+
+    const login = useAuthStore((state) => state.login)
 
 	const handlerData = (e) => {
 		setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -62,13 +65,11 @@ const FormComponent = ({ idPage }) => {
 				const result = await clienteAxios.post("/usuarios/login", { email, password });
 				const token = result.data.token;
 
-				sessionStorage.setItem("token", token);
+				login(token)
 
-				alert("¡Login exitoso!");
 				navigate("/");
 			} else {
 				await clienteAxios.post("/usuarios/register", formData);
-				alert("¡Registro exitoso!");
 				navigate("/login");
 			}
 		} catch (apiError) {
