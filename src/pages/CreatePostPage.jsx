@@ -58,45 +58,49 @@ const CreatePostPage = () => {
 			navigate("/");
 		} catch (apiError) {
 			const apiMsg = apiError.response?.data?.msg || "Error al crear el post";
-            setErrors({ form: apiMsg })
+			setErrors({ form: apiMsg });
 			console.error(apiError);
 		}
 	};
 
 	return (
-		<Form onSubmit={handlerSubmit} className="d-flex flex-column gap-3">
-			<Form.Group>
-				<Form.Label>Titulo</Form.Label>
-				<Form.Control
-					type="text"
-					placeholder="Ingrese el titulo del post"
-					name="titulo"
-					onChange={handlerChange}
-					isInvalid={!!errors.titulo}
-				/>
-				<Form.Control.Feedback type="invalid">{errors.titulo}</Form.Control.Feedback>
-			</Form.Group>
-			<Form.Group>
-				<Form.Label>Contenido</Form.Label>
-				<Form.Control
-					as="textarea"
-					type="text"
-					placeholder="Ingrese el contenido del post"
-					name="contenido"
-					onChange={handlerChange}
-					isInvalid={!!errors.contenido}
-				/>
-				<Form.Control.Feedback type="invalid">{errors.contenido}</Form.Control.Feedback>
-			</Form.Group>
-			{errors.form && (
-				<Alert variant="danger" className="mt-2">
-					{errors.form}
-				</Alert>
-			)}
-			<Button variant="primary" type="submit" className="py-2 mt-3">
-				Crear post
-			</Button>
-		</Form>
+		<div>
+			<h1>Crear post</h1>
+			<hr />
+			<Form onSubmit={handlerSubmit} className="d-flex flex-column gap-3">
+				<Form.Group>
+					<Form.Label>Titulo</Form.Label>
+					<Form.Control
+						type="text"
+						placeholder="Ingrese el titulo del post"
+						name="titulo"
+						onChange={handlerChange}
+						isInvalid={!!errors.titulo}
+					/>
+					<Form.Control.Feedback type="invalid">{errors.titulo}</Form.Control.Feedback>
+				</Form.Group>
+				<Form.Group>
+					<Form.Label>Contenido</Form.Label>
+					<Form.Control
+						as="textarea"
+						type="text"
+						placeholder="Ingrese el contenido del post"
+						name="contenido"
+						onChange={handlerChange}
+						isInvalid={!!errors.contenido}
+					/>
+					<Form.Control.Feedback type="invalid">{errors.contenido}</Form.Control.Feedback>
+				</Form.Group>
+				{errors.form && (
+					<Alert variant="danger" className="mt-2">
+						{errors.form}
+					</Alert>
+				)}
+				<Button variant="primary" type="submit" className="py-2 mt-3">
+					Crear post
+				</Button>
+			</Form>
+		</div>
 	);
 };
 
