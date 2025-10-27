@@ -43,6 +43,9 @@ const HomePage = () => {
 			{posts.map((post) => (
 				<div key={post._id}>
 					<h2>{post.titulo}</h2>
+					<p className="text-muted small">
+						Por: {post.autor ? post.autor.nombre : "Usuario desconocido"}
+					</p>
 					<p>{post.contenido}</p>
 				</div>
 			))}
