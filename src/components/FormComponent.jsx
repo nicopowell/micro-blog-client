@@ -11,7 +11,7 @@ const FormComponent = ({ idPage }) => {
 
     const login = useAuthStore((state) => state.login)
 
-	const handlerData = (e) => {
+	const handlerChange = (e) => {
 		setFormData({ ...formData, [e.target.name]: e.target.value });
 		if (errors[e.target.name]) {
 			setErrors((prevErrors) => ({
@@ -99,7 +99,7 @@ const FormComponent = ({ idPage }) => {
 						type="text"
 						placeholder="Ingrese su nombre de usuario"
 						name="nombre"
-						onChange={handlerData}
+						onChange={handlerChange}
 						isInvalid={!!errors.nombre}
 					/>
 					<Form.Control.Feedback type="invalid">{errors.nombre}</Form.Control.Feedback>
@@ -112,7 +112,7 @@ const FormComponent = ({ idPage }) => {
 					type="email"
 					placeholder="Ingrese su direccion de email"
 					name="email"
-					onChange={handlerData}
+					onChange={handlerChange}
 					isInvalid={!!errors.email}
 				/>
 				<Form.Control.Feedback type="invalid">{errors.email}</Form.Control.Feedback>
@@ -123,7 +123,7 @@ const FormComponent = ({ idPage }) => {
 					type="password"
 					placeholder="Ingrese su contraseña"
 					name="password"
-					onChange={handlerData}
+					onChange={handlerChange}
 					isInvalid={!!errors.password}
 				/>
 				{!errors.password && <Form.Text muted>Debe tener al menos 8 caracteres.</Form.Text>}

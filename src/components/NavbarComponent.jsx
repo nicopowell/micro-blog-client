@@ -19,6 +19,9 @@ const NavbarComponent = () => {
 				<Navbar.Collapse id="basic-navbar-nav">
 					<Nav className="me-auto">
 						<Nav.Link as={Link} to="/">Home</Nav.Link>
+                        {isAuthenticated && (
+                            <Nav.Link as={Link} to="/create-post">Crear Post</Nav.Link>
+                        )}
 					</Nav>
 					<Nav>
                         {isAuthenticated ? (
